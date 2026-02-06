@@ -1,0 +1,743 @@
+
+//Basic Arithmetic Operations 8
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+      int a,b;
+      if (scanf("%d%d",&a,&b)!=2)
+      {
+          return 0;
+          
+      }
+    printf ("Sum: %d\n",a+b);
+    printf ("Difference: %d\n",a-b);
+    printf ("Product: %d\n",a*b);
+    printf ("Quotient: %d\n",a/b);
+    printf ("Remainder: %d\n",a%b);
+     
+     
+      
+    return 0;
+}
+
+
+
+//Smart Shopper 1
+#include <stdio.h>
+
+int main() {
+    int A1, B1, A2, B2, A3, B3;
+    int budget;
+    float totalBeforeTax, totalAfterTax;
+
+    
+    scanf("%d %d", &A1, &B1);
+    scanf("%d %d", &A2, &B2);
+    scanf("%d %d", &A3, &B3);
+    scanf("%d", &budget);
+
+    
+    totalBeforeTax = (A1 * B1) + (A2 * B2) + (A3 * B3);
+
+    
+    totalAfterTax = totalBeforeTax + (totalBeforeTax * 0.10);
+
+    printf("Total (Before Tax): %.2f\n", totalBeforeTax);
+    printf("Total (After Tax): %.2f\n", totalAfterTax);
+
+    if (totalAfterTax <= budget) {
+        printf("Within Budget");
+    } else {
+        printf("Over Budget");
+    }
+
+    return 0;
+}
+
+
+
+
+
+//MINIMUM CUTS TO DIVIDE A CIRCLE 2
+int numberOfCuts(int n)
+{
+    if(n==1)
+    {
+        return 0;
+    }
+    else if(n%2==0)
+    {
+        return (n/2);
+    }
+    else
+    {
+        return n;
+    }
+    
+}
+
+
+//DIVISOR GAME 2
+bool divisorGame(int n) {
+    return n % 2 == 0;
+}
+
+
+//Greatest of Three Numbers 11
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int a,b,c;
+    scanf("%d\n", &a);
+    scanf("%d\n", &b);
+    scanf("%d\n", &c);
+    if(a==b || b==c || c==a){
+        printf("There is a tie for the greatest number");
+    }
+    else if(a>b && a>c){
+        printf("%d is the greatest", a);
+    }else if(b>c){
+        printf("%d is the greatest", b);
+    }
+    else{
+        printf("%d is the greatest", c);
+    }
+    return 0;
+}
+
+
+//Triangle Type Detector
+#include <stdio.h>
+
+int main() {
+    int a, b, c;
+
+    if (scanf("%d %d %d", &a, &b, &c) == 3) {
+        
+        if ((a + b > c) && (a + c > b) && (b + c > a)) {
+            
+           
+            if (a == b && b == c) {
+                printf("Equilateral Triangle\n");
+            } 
+            else if (a == b || b == c || a == c) {
+                printf("Isosceles Triangle\n");
+            } 
+            else {
+                printf("Scalene Triangle\n");
+            }
+            
+        } else {
+           
+            printf("Not a valid triangle\n");
+        }
+    }
+
+    return 0;
+}
+
+
+//Leap Year Checker 28
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int year;
+    scanf("%d", &year);
+    if((year%4==0 && year%100!=0) || year%400==0){
+        printf("Leap Year");
+    }else{
+        printf("Not a Leap Year");
+    }
+    return 0;
+}
+
+
+
+//Print All Factors
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    if (scanf("%d", &n) == 1) {
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                printf("%d", i);
+                if (i != n) {
+                    printf(" ");
+                }
+            }
+        }
+    }
+    
+    return 0;
+}
+
+
+
+//Is It a Prime Number 1
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1) return 0;
+    if (n < 2) {
+        printf("Not Prime\n");
+        return 0;
+    }
+    int is_prime = 1;
+    for (int i = 2; i <= sqrt(n); i++) {
+        if (n % i == 0) {
+            is_prime = 0; 
+            break;
+        }
+    }
+
+    if (is_prime) {
+        printf("Prime\n");
+    } else {
+        printf("Not Prime\n");
+    }
+
+    return 0;
+}
+
+
+//Manual Power Calculator
+#include <stdio.h>
+
+int main() {
+    int base, exponent;
+    long long result = 1;
+
+    scanf("%d %d", &base, &exponent);
+
+    for (int i = 0; i < exponent; i++) {
+        result *= base;
+    }
+
+    printf("%lld", result);
+
+    return 0;
+}
+
+//Fibonacci Number 43
+int fib(int n) {
+    if (n == 0) return 0;
+    if (n == 1) return 1;
+    int a = 0;
+    int b = 1; 
+    int c = 0; 
+    for (int i = 2; i <= n; i++) {
+        c = a + b; 
+        a = b;     
+        b = c;
+    }
+    return c;
+}
+
+
+
+//Tribonacci Number 3
+int tribonacci(int n) {
+    if(n==0|| n==1){
+        return n;
+    }   
+    int a = 0, b=1, c=1, d;
+    for(int i=3; i<=n; i++)
+    {
+        d=a+b+c;
+        a=b;
+        b=c;
+        c=d;
+   }
+   return c;
+}
+
+
+//NO OF COMMON FACTORS 1
+int commonFactors(int a, int b) {
+    int count =0;
+    int c=(a<b)?a:b;
+    for(int i=1;i<=c;i++)
+    {
+        if(a%i==0)
+    {
+           
+    
+        if(b%i==0)
+            {
+                count++;
+            }
+         
+      
+    }
+        
+    }
+   return count;
+}
+
+
+
+//THREE DIVISORS 3
+
+bool isThree(int n) {
+    int divisor_count = 0;
+
+    for (int i = 1; i <= n; i++) {
+
+        if (n % i == 0) {
+            divisor_count++;
+        }
+
+        if (divisor_count > 3) {
+            return false;
+        }
+    }
+    return divisor_count == 3;
+}
+
+
+
+
+STRONG NUMBER
+Coding:
+#include <stdio.h>
+int main() {
+    int T;
+    scanf("%d", &T);
+    while (T--) {
+        int n, temp, digit;
+        int sum = 0;
+        scanf("%d", &n);
+        temp = n;
+        while (temp > 0) {
+            digit = temp % 10;
+            int fact = 1;
+            for (int i = 1; i <= digit; i++) {
+                fact *= i;
+            }
+            sum += fact;
+            temp /= 10;
+        }
+        if (sum == n)
+            printf("YES\n");
+        else
+            printf("NO\n");
+    }
+    return 0;
+}
+
+
+WATER BOTTLES
+Coding:
+int numWaterBottles(int numBottles, int numExchange) {
+    
+    int total=numBottles;
+    int empty=numBottles;
+
+    while(empty>=numExchange){
+        int newBottle = empty/numExchange;
+        total=total+newBottle;
+        empty=newBottle+(empty%numExchange);
+
+    }
+    return total;
+
+}
+
+
+
+
+HAPPY NUMBER
+Coding:
+bool isHappy(int n) {
+
+    int sum, digit;
+    while (n != 1 && n != 4) {
+        sum = 0;
+        while (n > 0) {
+            digit = n % 10;
+            sum += digit * digit;
+            n /= 10;
+        }
+        n = sum;
+    }
+    return n == 1;
+
+}
+
+
+
+RECTANGLE PATTERN 6
+Coding:
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+
+    int a,b;
+    scanf("%d%d",&a,&b);
+    for(int i=1;i<=a;i++)
+    {
+        for(int j=1;j<=b;j++)
+        {
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+Staircase of Stars
+Coding:
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+
+    int n,a=1;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=1;j<=a;j++)
+        {
+            printf("*");
+        }
+        a=a+1;
+        printf("\n");
+    }
+    return 0;
+}
+
+
+Descending Star Steps
+Coding:
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+
+ int n;
+ scanf("%d",&n);
+ for(int i=1;i<=n;i++)
+ {
+     for(int j=1;j<=n;j++)
+     {
+         if((i+j)<=n+1)
+         {
+             printf("*");
+         }
+     }
+     printf("\n");
+ }    
+    return 0;
+}
+
+
+Binary Pattern 6
+Coding:
+#include <stdio.h>
+int main() {
+
+    int n;
+    scanf("%d",&n);
+    int sum=0;
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=1;j<=n;j++ ){
+            sum=i+j;
+            if(sum>n+1)
+            {
+                printf(" ");
+            }
+            else if((sum%2)==0)
+            {
+                printf("1");
+            }
+            else
+            {
+                printf("0");
+            }
+           
+        }
+       printf("\n");
+    }
+    return 0;
+}
+
+
+
+Asterisk Pattern: X with Horizontal and Vertical Cut
+Coding:
+#include <stdio.h>
+int main() {
+    int N;
+    scanf("%d", &N);
+    int mid = N / 2;
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            if (i == j || i + j == N - 1 || i == mid || j == mid)
+                printf("* ");
+            else
+                printf("  ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+
+Hollow Diamond Pattern 7
+Coding:
+#include <stdio.h>
+int main() {
+    int n;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        for (int s = 0; s < n - i - 1; s++)
+            printf(" ");
+        printf("*");
+        if (i > 0) {
+            for (int s = 0; s < 2*i - 1; s++)
+                printf(" ");
+            printf("*");
+        }
+        printf("\n");
+    }
+    for (int i = n - 2; i >= 0; i--) {
+        for (int s = 0; s < n - i - 1; s++)
+            printf(" ");
+        printf("*");
+        if (i > 0) {
+            for (int s = 0; s < 2*i - 1; s++)
+                printf(" ");
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+Filled Alphabet Pyramid Pattern
+Coding:
+#include <stdio.h>
+
+int main() {
+    int n, i, j, k;
+
+    scanf("%d", &n);
+
+    for(i = 1; i <= n; i++) {
+
+        // Print spaces
+        for(j = 1; j <= n - i; j++) {
+            printf("  ");
+        }
+
+        // Print alphabets
+        for(k = 0; k < (2 * i - 1); k++) {
+            printf("%c ", 'A' + k);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+
+
+
+Is it an Armstrong Number? 2
+Coding:
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n,temp,t;
+    int count=0;
+    int digit,total=0;
+    scanf("%d",&n);
+    temp=n;
+        
+    t=n;
+    while(t!=0){
+        count++;
+        t=t/10;
+    }    
+    t=n;
+    while(t>0){
+        digit=t%10;
+        total=total+pow(digit,count);
+        t=t/10;
+    }
+    if(total==temp)
+        printf("true");
+    else
+        printf("false");
+    
+    return 0;
+}
+
+
+Palindrome-number
+Coding:
+bool isPalindrome(int x) {
+   int temp=0;
+   long long rev=0;
+   temp=x;
+   if(x<0)
+   {
+     return false;
+   }
+   else{
+	while(x>0){
+	    int r=x%10;
+	    rev=rev*10+r;
+	    x=x/10;
+	}
+    
+    if(rev!=temp)
+    {
+        return false;
+    }
+    else
+    {
+         return true;
+    }
+   }
+}
+
+
+
+Reverse a Number
+Coding:
+#include <stdio.h>
+
+int main() {
+	int n;
+	scanf("%d",&n);
+	int rev=0;
+	while(n>0){
+	    int r=n%10;
+	    rev=rev*10+r;
+	    n=n/10;
+	}
+	printf("%d",rev);
+	return 0;
+
+}
+
+
+Maximum and Minimum Digit
+Coding:
+#include <stdio.h>
+
+int main() {
+    int n,min=9,max=0;
+    scanf("%d",&n);
+    if(n<0){
+        n=n*-1;
+    }
+  
+    if(n==0)
+    {
+        printf("0 0");
+        return 0;
+    }
+    int temp;
+    while(n>0){
+        temp=n%10;
+        if(temp<min){
+            min=temp;
+        }
+        if(temp>max)
+        {
+            max=temp;
+        }
+        n=n/10;
+    }
+    printf("%d %d",max,min);
+    return 0;
+}
+
+Count Digits
+Coding:
+// User function Template for C
+int countDigits(int n) {
+   int d,count=0;
+   while(n!=0)
+   {
+       d=n%10;
+       count=count+1;
+       n=n/10;
+   }
+   return count;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
